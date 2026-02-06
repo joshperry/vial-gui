@@ -113,6 +113,10 @@
                 --add-flags "$out/lib/vial/main.py" \
                 --prefix PYTHONPATH : "$out/lib/vial"
 
+              makeWrapper ${pythonEnv}/bin/python $out/bin/vial-cli \
+                --add-flags "$out/lib/vial/cli.py" \
+                --prefix PYTHONPATH : "$out/lib/vial"
+
               mkdir -p $out/etc/udev/rules.d
               echo 'KERNEL=="hidraw*", SUBSYSTEM=="hidraw", MODE="0666", TAG+="uaccess", TAG+="udev-acl"' \
                 > $out/etc/udev/rules.d/92-vial.rules
